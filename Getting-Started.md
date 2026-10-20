@@ -6,7 +6,19 @@
 cargo install ambits
 ```
 
-Or build from source — Rust 1.82+ (`rust-version` in `Cargo.toml`):
+Or download a prebuilt binary from
+[Releases](https://github.com/joshLong145/ambits/releases): static Linux builds
+for x86_64 and aarch64, and macOS builds for Apple Silicon and Intel. Each is a
+`.tar.gz` named `ambits-<version>-<target>`, with `SHA256SUMS` to check it
+against.
+
+```bash
+tar -xzf ambits-0.25.0-aarch64-apple-darwin.tar.gz
+mv ambits-0.25.0-aarch64-apple-darwin/ambits ~/.local/bin/
+ambits --version
+```
+
+Or build from source — Rust 1.88+ (`rust-version` in `Cargo.toml`):
 
 ```bash
 cargo build --release
@@ -63,7 +75,7 @@ current directory, and with none the whole project is searched.
 
 | Backend | Languages |
 |---|---|
-| tree-sitter (default) | Rust, Python, TypeScript, Markdown (headings as symbols) |
+| tree-sitter (default) | Rust, Python, TypeScript, Java, Markdown (headings as symbols) |
 | [Serena](https://github.com/oraios/serena) (`--serena`) | Anything Serena's language servers support |
 
 Every text file is still searchable with `rg`/`grep`; a file no parser handles
